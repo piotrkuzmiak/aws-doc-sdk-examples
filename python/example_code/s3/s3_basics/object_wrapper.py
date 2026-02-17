@@ -290,6 +290,12 @@ def usage_demo():
     print("-" * 88)
     print("Welcome to the Amazon S3 object demo!")
     print("-" * 88)
+# try:
+#     obj_wrapper.put_acl("arnav@example.net")
+#     acl = obj_wrapper.get_acl()
+#     print(f"Put ACL grants on object {obj_wrapper.key}: {json.dumps(acl.grants)}")
+# except ClientError as error:
+#     ...
 
     logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 
@@ -336,22 +342,22 @@ def usage_demo():
     line_wrappers[0].copy(copied_obj)
     print(f"Made a copy of object {line_wrappers[0].key}, named {copied_obj.key}.")
 
-    try:
-        obj_wrapper.put_acl("arnav@example.net")
-        acl = obj_wrapper.get_acl()
-        print(f"Put ACL grants on object {obj_wrapper.key}: {json.dumps(acl.grants)}")
-    except ClientError as error:
-        if error.response["Error"]["Code"] == "UnresolvableGrantByEmailAddress":
-            print("*" * 88)
-            print(
-                "This demo couldn't apply the ACL to the object because the email\n"
-                "address specified as the grantee is for a test user who does not\n"
-                "exist. For this request to succeed, you must replace the grantee\n"
-                "email with one for an existing AWS user."
-            )
-            print("*" * 88)
-        else:
-            raise
+    # try:
+    #     obj_wrapper.put_acl("arnav@example.net")
+    #     acl = obj_wrapper.get_acl()
+    #     print(f"Put ACL grants on object {obj_wrapper.key}: {json.dumps(acl.grants)}")
+    # except ClientError as error:
+    #     if error.response["Error"]["Code"] == "UnresolvableGrantByEmailAddress":
+    #         print("*" * 88)
+    #         print(
+    #             "This demo couldn't apply the ACL to the object because the email\n"
+    #             "address specified as the grantee is for a test user who does not\n"
+    #             "exist. For this request to succeed, you must replace the grantee\n"
+    #             "email with one for an existing AWS user."
+    #         )
+    #         print("*" * 88)
+    #     else:
+    #         raise
 
     ObjectWrapper.empty_bucket(bucket)
     print(f"Emptied bucket {bucket.name} in preparation for deleting it.")
